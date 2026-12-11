@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<h3>Select all images containing: <b>{{ label }}</b></h3>
+
+<div id="grid">
+{% for img in images %}
+    <img src="data:image/png;base64,{{ img }}" class="captcha-img" onclick="selectImage(this)">
+{% endfor %}
+</div>
+
+<br>
+
+<button onclick="submitCaptcha()">Verify</button>
+
+<!-- ⏺️ Behavior tracking -->
+<script src="/static/js/behavior_capture.js"></script>
+
+<script>
+let selected = [];
+let startTime = Date.now();
+
+function selectImage(img) {
+    img.classList.toggle("selected");
+
+    let index = Array.from(img.parentNode.children).indexOf(img);
+
+    if (selected.includes(index)) {
+        selected = selected.filter(i => i !== index);
+    } else {
+        selected.push(index);
+    }
+}
+
+function submitCaptcha() {
+    let timeTaken = (Date.now() - startTime) / 1000;
+
+    fetch("/submit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            clicks: selected,
+            time_taken: timeTaken,
+            mouse_path: mouse_path,
+            click_times: click_times
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.decision === "Human") {
+            // ⏺️ Show success popup
+            document.getElementById("successPopup").style.display = "block";
+
+            // ⏺️ Auto redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = "/MainPage";  // change to /dashboard if needed
+            }, 2000);
+
+        } else if (data.decision === "Uncertain") {
+            window.location.href = "/challenge2";
+        } else {
+            alert("Verification failed. Try again.");
+        }
+
+    });
+}
+</script>
+
+<!-- ⏺️ Success Popup -->
+<div id="successPopup" class="popup" style="display:none;">
+    <div class="popup-content">
+        <div class="checkmark">✔</div>
+        <h2>Verified</h2>
+        <p>You are human</p>
+    </div>
+</div>
+
+</body>
+</html>

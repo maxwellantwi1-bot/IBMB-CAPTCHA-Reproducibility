@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>USTED | University of Skills Training & Entrepreneurial Development</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f0;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Merriweather', 'Georgia', serif;
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        /*⏺️ 🔴 TOP LINE STRIP */
+        .top-line {
+            width: 100%;
+            height: 70px;
+            background: #b0003a;
+        }
+
+        /*⏺️ main card / container - now full width, no max-width limitation */
+        .announcement-card {
+            width: 100%;
+            background: white;
+            box-shadow: none;  /*⏺️ removed shadow for full-width seamless look */
+            overflow: hidden;
+            transition: all 0.2s ease;
+            border-radius: 0;   /*⏺️ full width no rounding */
+        }
+
+        /* ⏺️inner content padding - spacious but full-width feel */
+        .content-inner {
+            padding: 2.5rem 2.8rem 3rem 2.8rem;
+            max-width: 1400px;    /*⏺️ keep content readable on very large screens */
+            margin: 0 auto;       /* ⏺️center content on ultra-wide displays */
+            width: 100%;
+        }
+
+        /* ⏺️top section: University name and crest/icon feel */
+        .university-header {
+            text-align: left;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #f0b429;
+            display: inline-block;
+            width: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .uni-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #1e3a2f;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+
+        .uni-name span {
+            font-weight: 500;
+            color: #2b5e42;
+        }
+
+        /*⏺️ CHANGE OF NAME ribbon / badge */
+        .change-name-badge {
+            background: #f9eec1;
+            display: inline-block;
+            padding: 0.3rem 1.4rem;
+            border-radius: 40px;
+            margin: 1.2rem 0 1rem 0;
+        }
+
+        .change-name-badge p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #b45f1b;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        /*⏺️ main emphasis: WE ARE NOW + USTED */
+        .new-name-block {
+            margin: 0.75rem 0 1.5rem 0;
+        }
+
+        .we-are-now {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #2c3e2f;
+            letter-spacing: -0.2px;
+            margin-bottom: 0.35rem;
+        }
+
+        .usted-giant {
+            font-size: 5rem;
+            font-weight: 800;
+            color: #1a4d3a;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            border-left: 6px solid #f0b429;
+            padding-left: 1.2rem;
+            margin-top: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        /*⏺️ description text area */
+        .description-text {
+            margin: 1.8rem 0 2rem 0;
+            font-size: 1.08rem;
+            color: #1f2e26;
+            background: #fefaf2;
+            padding: 1.2rem 1.6rem;
+            border-radius: 20px;
+            border-left: 4px solid #f0b429;
+            line-height: 1.55;
+        }
+
+        .description-text p {
+            margin-bottom: 0.75rem;
+        }
+
+        .description-text strong {
+            color: #1a4d3a;
+            font-weight: 700;
+        }
+
+        /*⏺️ second part: more details + read more button */
+        .read-more-section {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .additional-info {
+            flex: 2;
+            font-size: 0.98rem;
+            color: #3a4a41;
+        }
+
+        .additional-info p {
+            margin-bottom: 0.4rem;
+        }
+
+        .btn-read-more {
+            background: transparent;
+            border: 2px solid #1a4d3a;
+            color: #1a4d3a;
+            padding: 0.7rem 1.9rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            background-color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-read-more:hover {
+            background: #1a4d3a;
+            color: white;
+            border-color: #1a4d3a;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-read-more:active {
+            transform: translateY(1px);
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e6e0;
+            font-size: 0.75rem;
+            color: #7b8c7e;
+            text-align: center;
+        }
+
+        @media (max-width: 750px) {
+            .content-inner {
+                padding: 1.8rem;
+            }
+            .usted-giant {
+                font-size: 3.4rem;
+            }
+            .we-are-now {
+                font-size: 1.5rem;
+            }
+            .uni-name {
+                font-size: 1.2rem;
+            }
+            .read-more-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn-read-more {
+                align-self: flex-start;
+                margin-top: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content-inner {
+                padding: 1.2rem;
+            }
+            .usted-giant {
+                font-size: 2.6rem;
+                padding-left: 0.8rem;
+            }
+            .description-text {
+                padding: 1rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .btn-read-more {
+                display: none;
+            }
+            .announcement-card {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ⏺️🔴 TOP LINE AT THE VERY TOP -->
+    <div class="top-line"></div>
+
+    <div class="announcement-card">
+        <div class="content-inner">
+
+            <!-- ⏺️header with University name -->
+           <center>    <div class="university-header">
+             <div class="uni-name">
+                    <img src="{{ url_for('static', filename='images/USTED_logo.jpeg') }}" alt="USTED Logo">
+                </div> 
+            </div>  </center>
+
+            <!--⏺️ CHANGE OF NAME -->
+            <center>  
+                <div class="change-name-badge">
+                    <h1>📢 CHANGE OF NAME</h1>
+                </div>
+            </center>
+
+            <!--⏺️ RIGHT SIDE SECTION -->
+            <div class="top-flex">
+                <div class="left-space"></div>
+
+                <div class="new-name-block">
+                    <div class="we-are-now">WE ARE NOW</div>
+                    <div class="usted-giant">USTED</div>
+                </div>
+            </div>
+
+            <!--⏺️ Description block -->
+            <div class="description-text">
+                <p><strong>The University of Skills Training and Entrepreneurial Development (USTED)</strong> is Ghana’s foremost Technical and Vocational Education and Training (TVET) and Entrepreneurship Teacher Education Institution.</p>
+                <p>USTED is home to top-notch professionals who handle our expertly crafted TVET programmes and others including Languages and Business.</p>
+            </div>
+
+            <!--⏺️ Read more section -->
+            <div class="read-more-section">
+                <div class="additional-info">
+                    <p>🏛️ Accredited by the Ghana Tertiary Education Commission</p>
+                    <p>🎓 Offering Diploma, Degree, Masters, PhD, and Professional Teacher Training Programmes</p>
+                    <p>📍 Campuses: Kumasi Campus (Main), and Asante-Mampong Campus</p>
+                </div>
+                <button class="btn-read-more" id="readMoreBtn">Read more →</button>
+            </div>
+
+            <div class="footer-note">
+                © 2025 University of Skills Training and Entrepreneurial Development — USTED. Transforming TVET & Entrepreneurship.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const readBtn = document.getElementById('readMoreBtn');
+            if (readBtn) {
+                readBtn.addEventListener('click', function(e) {
+                    const existingExtra = document.getElementById('extraReadMoreContent');
+                    if (!existingExtra) {
+                        const extraDiv = document.createElement('div');
+                        extraDiv.id = 'extraReadMoreContent';
+                        extraDiv.style.marginTop = '1.2rem';
+                        extraDiv.style.padding = '1rem 1.2rem';
+                        extraDiv.style.backgroundColor = '#f4f8f1';
+                        extraDiv.style.borderRadius = '20px';
+                        extraDiv.style.borderLeft = '3px solid #f0b429';
+                        extraDiv.style.fontSize = '0.95rem';
+                        extraDiv.style.color = '#1e3a2f';
+                        extraDiv.innerHTML = '<strong>📖 More about USTED:</strong> Our institution provides competency-based training, industry partnerships, and entrepreneurial incubation hubs. We offer certificates, diplomas, and degrees in Engineering, ICT, Hospitality, Agriculture, Business Education, and Modern Languages. Join us to shape the future of Ghana’s skilled workforce. <a href="#" style="color:#1a4d3a; text-decoration:underline;">Visit official website →</a>';
+                        const parentSection = document.querySelector('.read-more-section');
+                        parentSection.insertAdjacentElement('afterend', extraDiv);
+                        readBtn.textContent = 'Show less ↑';
+                        readBtn.style.background = '#1a4d3a';
+                        readBtn.style.color = 'white';
+                    } else {
+                        existingExtra.remove();
+                        readBtn.textContent = 'Read more →';
+                        readBtn.style.background = 'white';
+                        readBtn.style.color = '#1a4d3a';
+                        readBtn.style.border = '2px solid #1a4d3a';
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

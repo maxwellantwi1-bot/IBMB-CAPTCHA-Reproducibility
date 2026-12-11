@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>IMBC CAPTCHA - Centered Interface</title>
+    <style>
+        /* Global reset & box-sizing for consistent spacing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body setup: full viewport height, modern centering via flexbox */
+        body {
+            min-height: 100vh;            /* full viewport height */
+            display: flex;                /* enable flexbox layout */
+            align-items: center;          /* vertical centering */
+            justify-content: center;      /* horizontal centering */
+            background: linear-gradient(145deg, #f5f7fc 0%, #e9eef4 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 20px;                /* breathing space on small devices */
+        }
+
+        /* Main card container: fully centered and responsive */
+        .center-card {
+            text-align: center;           /* inner content alignment (text & inline elements) */
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 500px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* subtle hover effect (optional, enhances UI) */
+        .center-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* heading style: modern, clean, and centered */
+        h2 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #1a2c3e;
+            margin-bottom: 1.75rem;
+            background: linear-gradient(135deg, #1e2f3f, #2c4b66);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            word-break: keep-all;
+        }
+
+        /* Button styling: attractive, accessible, fully centered */
+        button {
+            background: #0f2b3d;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Button hover effect: smoother interaction */
+        button:hover {
+            background: #1e4a6e;
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(0.98);
+            background: #08212e;
+        }
+
+        /* Anchor link: no underlines, inherit button behavior */
+        a {
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* optional: decorative micro line or extra breathing */
+        .caption {
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #6c7f8b;
+            text-align: center;
+            opacity: 0.7;
+            letter-spacing: 0.3px;
+        }
+
+        /* For extremely small screens (max-width 480px) adjust spacing */
+        @media (max-width: 480px) {
+            .center-card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 1.5rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 1.2rem;
+            }
+            button {
+                padding: 0.7rem 1.6rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* ensure that any extra inline content (if any) remains centered */
+        .center-card * {
+            text-align: center;
+        }
+
+        /* preserve but improve legacy "center" approach just in case */
+        /* but flexbox takes full control for modern browsers */
+    </style>
+</head>
+<body>
+    <!--⏺️ 
+        The main wrapper is the flex container (body), 
+        so .center-card is both vertically and horizontally centered.
+        No need for <center> tag (deprecated but harmless), but we keep 
+        semantic structure with full modern centering.
+    -->
+    <div class="center-card">
+        <h2>Welcome to IMBC CAPTCHA</h2>
+        <!-- Link wrapping button ensures clickable area matches button -->
+        <a href="/captcha" class="verification-link">
+            <button type="button">Start Verification</button>
+        </a>
+        <!-- subtle caption to emphasize purpose, still centered -->
+        <div class="caption">Secure · Reliable · Fast</div>
+    </div>
+</body>
+</html>

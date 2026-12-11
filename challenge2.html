@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hard CAPTCHA</title>
+
+    <!-- ⏺️ SAME CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<h3>🔒 HARD CAPTCHA: Select all images containing: <b>{{ label }}</b></h3>
+<p>(Images may be distorted: <strong>  look carefully  </strong>)</p>
+
+<div id="grid">
+{% for img in images %}
+    <img src="data:image/png;base64,{{ img }}" 
+         class="captcha-img"
+         onclick="selectImage(this)">
+{% endfor %}
+</div>
+
+<br>
+
+<button onclick="submitSecond()">Submit</button>
+
+<!-- ⏺️ Behavior tracking (recommended to match first captcha) -->
+<script src="/static/js/behavior_capture.js"></script>
+
+<script>
+let selected = [];
+let startTime = Date.now();
+
+function selectImage(img) {
+    img.classList.toggle("selected");
+
+    let index = Array.from(img.parentNode.children).indexOf(img);
+
+    // Track click time
+    click_times.push(Date.now());
+
+    if (selected.includes(index)) {
+        selected = selected.filter(i => i !== index);
+    } else {
+        selected.push(index);
+    }
+}
+
+function submitSecond() {
+    let timeTaken = (Date.now() - startTime) / 1000;
+
+    fetch("/submit2", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            clicks: selected,
+            time_taken: timeTaken,
+            mouse_path: mouse_path,
+            click_times: click_times
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        //⏺️  REPLACED ALERT WITH PROFESSIONAL UI
+        if (data.decision === "Human") {
+
+            document.getElementById("successPopup").style.display = "block";
+
+            // ⏺️ Auto redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = "/MainPage";  // or "/dashboard"
+            }, 2000);
+
+        } else {
+            alert("Verification failed. Try again.");
+        }
+
+    });
+}
+</script>
+
+<!-- ⏺️ SAME SUCCESS POPUP -->
+<div id="successPopup" class="popup" style="display:none;">
+    <div class="popup-content">
+        <div class="checkmark">✔</div>
+        <h2>Verified</h2>
+        <p>You are human</p>
+    </div>
+</div>
+
+</body>
+</html>
